@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adarsh Paradise</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#f5efe6;}
+
+/* HERO */
+.hero{height:100vh;position:relative;}
+.hero video{width:100%;height:100%;object-fit:cover;}
+.header{position:absolute;top:20px;left:30px;color:white;font-size:30px;font-weight:bold;}
+
+/* TITLE */
+.section-title{text-align:center;color:darkred;font-size:35px;margin:40px 0;}
+
+/* AMENITIES */
+.amenities{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;padding:20px;}
+.card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 10px 20px rgba(0,0,0,0.2);}
+.card img{width:100%;height:200px;object-fit:cover;}
+.card h3{text-align:center;padding:10px;color:darkred;}
+
+/* SPECIFICATIONS */
+.slider-container{position:relative;overflow:hidden;}
+.slider-track{display:flex;transition:0.5s;}
+.slide{min-width:100%;display:flex;justify-content:center;}
+.spec-box{display:flex;width:90%;max-width:1000px;height:350px;background:white;border-radius:20px;overflow:hidden;}
+.spec-box img{width:50%;height:100%;object-fit:contain;background:#eee;}
+.spec-text{width:50%;padding:25px;}
+.prev,.next{position:absolute;top:50%;transform:translateY(-50%);background:darkred;color:white;border:none;padding:10px 15px;font-size:20px;border-radius:50%;cursor:pointer;}
+.prev{left:20px;} .next{right:20px;}
+
+/* LOCATION */
+.location{text-align:center;margin:60px 20px;}
+.location img{width:90%;max-width:800px;border-radius:15px;}
+
+/* ENQUIRE BIG */
+.enquire{
+  text-align:center;
+  margin:60px;
+  padding:40px;
+  background:darkred;
+  color:white;
+  border-radius:20px;
+}
+.enquire a{
+  display:inline-block;
+  margin-top:20px;
+  background:#FFD700;
+  color:darkred;
+  padding:15px 35px;
+  text-decoration:none;
+  font-size:20px;
+  border-radius:10px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <video autoplay muted loop playsinline>
+    <source src="A1.mp4" type="video/mp4">
+  </video>
+  <div class="header">ADARSH PARADISE</div>
+</div>
+
+<!-- AMENITIES -->
+<h2 class="section-title">Amenities</h2>
+<div class="amenities">
+  <div class="card"><img src="A2.jpg"><h3>Swimming Pool</h3></div>
+  <div class="card"><img src="A3.jpg"><h3>Indoor Games</h3></div>
+  <div class="card"><img src="A4.jpg"><h3>Club House</h3></div>
+  <div class="card"><img src="A5.jpg"><h3>Jogging Track</h3></div>
+  <div class="card"><img src="A6.jpg"><h3>Kids Play Area</h3></div>
+  <div class="card"><img src="A7.jpg"><h3>Gym</h3></div>
+</div>
+
+<!-- SPECIFICATIONS -->
+<h2 class="section-title">Specifications</h2>
+<div class="slider-container">
+<button class="prev" onclick="moveSlide(-1)">❮</button>
+
+<div class="slider-track" id="slider">
+
+<div class="slide">
+<div class="spec-box">
+<img src="A13.jpg">
+<div class="spec-text">
+<h3>Painting</h3>
+<p>Exterior: Textured/Smooth finish, 2 coats, exterior emulsion, Dulux / Asian Paints</p>
+</div>
+</div>
+</div>
+
+<div class="slide">
+<div class="spec-box">
+<img src="A14.jpg">
+<div class="spec-text">
+<h3>Toilets</h3>
+<p>CP Fittings – Jaquar / Equivalent<br>Floor Mounted EWC – Kohler<br>Wash Basin – Jaquar<br>Shower – Jaquar<br>False Ceiling</p>
+</div>
+</div>
+</div>
+
+<div class="slide">
+<div class="spec-box">
+<img src="A15.jpg">
+<div class="spec-text">
+<h3>Doors & Windows</h3>
+<p>Teak wood doors, UPVC windows with grills & mesh</p>
+</div>
+</div>
+</div>
+
+<div class="slide">
+<div class="spec-box">
+<img src="A16.jpg">
+<div class="spec-text">
+<h3>Electrical</h3>
+<p>Concealed wiring, modular switches, AC & appliance points</p>
+</div>
+</div>
+</div>
+
+</div>
+
+<button class="next" onclick="moveSlide(1)">❯</button>
+</div>
+
+<!-- LOCATION -->
+<div class="location">
+<h2 class="section-title">Location</h2>
+<img src="A55.jpg">
+<p><a href="https://www.google.com/maps" target="_blank">Open in Google Maps</a></p>
+</div>
+
+<!-- ENQUIRE -->
+<div class="enquire">
+  <h2>ENQUIRE NOW</h2>
+  <p>Contact us for pricing, site visit & booking details</p>
+  <p><b>Call / WhatsApp:</b> 8867877209</p>
+  <a href="https://wa.me/918867877209">Chat on WhatsApp</a>
+</div>
+
+<script>
+let index=0;
+function moveSlide(step){
+let slides=document.querySelectorAll(".slide");
+index+=step;
+if(index<0) index=slides.length-1;
+if(index>=slides.length) index=0;
+document.getElementById("slider").style.transform="translateX(-"+index*100+"%)";
+}
+</script>
+
+</body>
+</html>
